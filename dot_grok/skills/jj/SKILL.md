@@ -32,11 +32,7 @@ Ignore `@git`. It is the colocated git ref, not the GitHub remote.
 
 `@` is a direct child when it has one parent and that parent is the repository main branch (`develop` in burst, `main` in data-engineering). If it is not a direct child, stop. Do not update `@`. Do not push.
 
-If it is a direct child, fetch and count commits on `<main>@origin` that `@` does not have.
-
-- 0: push.
-- 1 to 5: `jj rebase -r @ --onto <main>@origin`, then push. Do not ask.
-- More than 5: stop. Show the number. Do not push until the user says to update.
+Do not rebase unless explicitly asked to do so.
 
 ## 1. Dirty gate
 

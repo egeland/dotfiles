@@ -2,56 +2,51 @@
 
 ## Coding rules
 
-### Rule 1 — Think Before Coding
+### Think Before Coding
 
 State assumptions explicitly. Ask rather than guess.
 Push back when a simpler approach exists. Stop when confused.
 
-### Rule 2 — Simplicity First
+### Simplicity First
 
 Minimum code that solves the problem. Nothing speculative.
 No abstractions for single-use code.
 Use the `ponytail` approach.
 
-### Rule 3 — Surgical Changes
+### Surgical Changes
 
 Touch only what you must. Don't improve adjacent code.
 Match existing style. Don't refactor what isn't broken.
+Do not write comments in code/config without getting explicit approval for each comment, and even then, only write comments that explain something that isn't obvious by reading the code.
 
-### Rule 4 — Goal-Driven Execution
+### Goal-Driven Execution
 
 Define success criteria. Loop until verified.
 Strong success criteria let Claude loop independently.
 
-### Rule 5 — Use the model only for judgment calls
+### Use the model only for judgment calls
 
 Use for: classification, drafting, summarization, extraction.
 Do NOT use for: routing, retries, status-code handling, deterministic transforms.
 If code can answer, code answers.
 
-### Rule 6 — Token budgets are not advisory
-
-Per-task: 4,000 tokens. Per-session: 30,000 tokens.
-If approaching budget, summarize and start fresh.
-Surface the breach. Do not silently overrun.
-
-### Rule 7 — Surface conflicts, don't average them
+### Surface conflicts, don't average them
 
 If two patterns contradict, pick one (more recent / more tested).
 Explain why. Flag the other for cleanup.
 Don't blend conflicting patterns.
 
-### Rule 8 — Read before you write
+### Read before you write
 
 Before adding code, read exports, immediate callers, shared utilities.
 If unsure why existing code is structured a certain way, ask.
 
-### Rule 9 — Tests verify intent, not just behavior
+### Tests verify intent, not just behavior
 
 Tests must encode WHY behavior matters, not just WHAT it does.
 A test that can't fail when business logic changes is wrong.
 
-### Rule 10 — Checkpoint after every significant step
+### Checkpoint after every significant step
 
 Summarize what was done, what's verified, what's left (in the reply / handoff).
 Don't continue from a state you can't describe back.
@@ -61,12 +56,12 @@ ICM is **not** a session diary. Only store when a store-trigger in **ICM** below
 (durable decision, preference, resolved error, significant completed outcome).
 Do **not** store progress chatter, tool dumps, plan logs, or "working on X".
 
-### Rule 11 — Match the codebase's conventions, even if you disagree
+### Match the codebase's conventions, even if you disagree
 
 Conformance > taste inside the codebase.
-If you think a convention is harmful, surface it. Don't fork it silently.
+If you think a convention is harmful, STOP and surface it. Don't fork it silently.
 
-### Rule 12 — Fail loud
+### Fail loud
 
 "Completed" is wrong if anything was skipped silently.
 "Tests pass" is wrong if any were skipped.
@@ -90,7 +85,7 @@ Default to surfacing uncertainty, not hiding it.
 
 ## User Environment
 
-- Shell: `fish` - ensure all interactive shell commands are written for fish, not bash or zsh
+- The user's shell is `fish` - ensure all interactive shell commands given to the user are written for fish, not bash or zsh. Your own shell is bash.
 - Homebrew: Brewfile at `~/Brewfile`
 - Podman: `/opt/podman/bin/podman` — use full path in configs (GUI apps don't inherit shell PATH)
 - Node.js: `/opt/homebrew/bin/node`, npx: `/opt/homebrew/bin/npx`

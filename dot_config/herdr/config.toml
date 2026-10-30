@@ -1,0 +1,4 @@
+onboarding = false
+
+[terminal]
+default_shell = "/opt/homebrew/bin/fish"

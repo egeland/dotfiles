@@ -9,6 +9,7 @@
     "rtk-ai/tap"
   ],
   "trustedformulae": [
+    "anomalyco/tap/opencode",
     "dicklesworthstone/tap/br",
     "dlvhdr/formulae/diffnav",
     "modem-dev/tap/hunk",

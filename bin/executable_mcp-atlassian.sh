@@ -3,6 +3,8 @@ set -a
 source /Users/ksy-syd-mbp-0149/.env
 set +a
 exec /opt/podman/bin/podman run -i --rm \
+  --dns 1.1.1.1 \
+  --dns 8.8.8.8 \
   -e CONFLUENCE_URL \
   -e CONFLUENCE_USERNAME \
   -e CONFLUENCE_API_TOKEN \
