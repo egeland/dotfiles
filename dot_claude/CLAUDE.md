@@ -107,10 +107,12 @@ Default to surfacing uncertainty, not hiding it.
 
 - User is in KJU project.
 - Always call `jira_link_to_epic` for each child ticket — `parent` in `additional_fields` does not establish epic links
+- `jira_create_issue_link` type `Blocks`: `inward_issue_key` is the blocker, `outward_issue_key` is the one it blocks. Confirm on `jira_get_issue`, not the create response. There, `outward_issue` is who this ticket blocks and `inward_issue` is who blocks it. KJU-2981 blocks KJU-2983 and lists KJU-2983 as `outward_issue`.
 - When updating Jira via MCP, use markdown numbered lists (`1.`, `2.`, `3.`) — the tool converts to Jira wiki `#` syntax. Using `#` directly causes double-conversion to h1 headers.
 - **Never HTML-escape comparison operators in Jira bodies.** Write plain `<` / `>` or rephrase as "below" / "above" / "at or above". Using `&lt;` / `&gt;` (or other HTML entities) renders literally as `&gt;` in the ticket UI — the MCP/wiki path does not decode them. Same for `&amp;`, `&nbsp;`, etc.: use the real character or words.
 - Wrap identifiers that contain `_` in single backticks (`tax_ids`, `dbt_source_152.37.55.53.0`, `scheduled__2026-10-05T18:05:00+00:00`). The Cloud MCP path stores those as code marks, and the underscores stay. Do not escape them as `\_` and do not rewrite them as words. The text returned by `jira_add_comment` and `jira_get_issue` strips the code mark, then shows `_word_` as italics. That preview is wrong. The ticket UI is the check.
 - Never create issues of the type sub-task unless explicitly instructed to.
+- When asked to investigate or work on any ticket in the ENGSD space, always first check if it's been either assigned to someone else, or moved to In Progress by someone else. If it has, STOP and advise the user.
 
 ## Repository Conventions
 

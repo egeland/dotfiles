@@ -12,9 +12,14 @@
     "anomalyco/tap/opencode",
     "dicklesworthstone/tap/br",
     "dlvhdr/formulae/diffnav",
+    "huseyinbabal/tap/taws",
+    "huseyinbabal/tap/tgcp",
     "modem-dev/tap/hunk",
     "octopusdeploy/taps/octopus-cli",
     "peonping/tap/peon-ping",
     "rtk-ai/tap/icm"
+  ],
+  "trustedcasks": [
+    "stablyai/orca/orca"
   ]
 }
