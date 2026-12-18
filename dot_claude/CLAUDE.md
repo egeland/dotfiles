@@ -118,6 +118,7 @@ Default to surfacing uncertainty, not hiding it.
 
 - GitHub organisation: `burstsms`
 - `burstsms/burst` uses `develop` as its default branch, not `main`. Always target PRs to `develop`.
+- If you are working in one repo, but the requirements would mean you need to edit files in a different one, stop and ask the user whether they want that work noted in another ticket instead.
 
 ## Confluence
 
